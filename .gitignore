@@ -1,3 +1,5 @@
 #Raw sequencing data
 raw/
 
+# Processed FASTQ files
+results/**/*.fastq.gz

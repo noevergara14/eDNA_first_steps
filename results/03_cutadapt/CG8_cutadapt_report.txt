@@ -1,0 +1,190 @@
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -a ^ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG;required -A ^CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT;required --discard-untrimmed -o results/03_cutadapt/CG8_R1_cutadapt.fastq.gz -p results/03_cutadapt/CG8_R2_cutadapt.fastq.gz raw/CG8-12S_S1_L001_R1_001.fastq.gz raw/CG8-12S_S1_L001_R2_001.fastq.gz
+Processing paired-end reads on 1 core ...
+
+=== Summary ===
+
+Total read pairs processed:            326,868
+  Read 1 with adapter:                 325,572 (99.6%)
+  Read 2 with adapter:                 325,240 (99.5%)
+
+== Read fate breakdown ==
+Pairs discarded as untrimmed:            1,856 (0.6%)
+Pairs written (passing filters):       325,012 (99.4%)
+
+Total basepairs processed:   196,774,536 bp
+  Read 1:    98,387,268 bp
+  Read 2:    98,387,268 bp
+Total written (filtered):     39,327,986 bp (20.0%)
+  Read 1:    19,663,929 bp
+  Read 2:    19,664,057 bp
+
+=== First read: Adapter 1 ===
+
+Sequence: ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG; Type: linked; Length: 17+20; 5' trimmed: 325572 times; 3' trimmed: 325572 times
+
+Minimum overlap: 17+3
+No. of allowed errors: 1
+
+No. of allowed errors:
+1-9 bp: 0; 10-19 bp: 1; 20 bp: 2
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+16	1510	0.0	1	0 1510
+17	323635	0.0	1	316744 6891
+18	427	0.0	1	0 427
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+29	22	0.0	2	20 2
+30	1	0.0	2	1
+54	29	0.0	2	27 2
+99	11	0.0	2	11
+103	7	0.0	2	7
+106	1	0.0	2	1
+107	358	0.0	2	349 9
+108	1	0.0	2	1
+109	1	0.0	2	1
+115	180	0.0	2	177 2 1
+116	1	0.0	2	0 1
+127	1	0.0	2	1
+133	76	0.0	2	72 4
+136	1	0.0	2	1
+140	132	0.0	2	124 8
+141	2	0.0	2	2
+187	17	0.0	2	14 3
+189	3	0.0	2	3
+202	1	0.0	2	1
+205	3	0.0	2	3
+210	2	0.0	2	2
+213	2	0.0	2	2
+214	129	0.0	2	127 2
+215	100502	0.0	2	97105 3274 123
+216	582	0.0	2	564 18
+217	22	0.0	2	21 1
+218	20	0.0	2	19 1
+219	231	0.0	2	215 15 1
+220	175447	0.0	2	169780 5453 214
+221	9011	0.0	2	8711 289 11
+222	3844	0.0	2	3740 98 6
+223	36	0.0	2	34 2
+224	1666	0.0	2	1624 41 1
+225	6	0.0	2	5 1
+226	7	0.0	2	7
+228	1	0.0	2	0 1
+229	1	0.0	2	1
+237	4	0.0	2	4
+238	1283	0.0	2	1231 52
+239	7	0.0	2	7
+240	1	0.0	2	0 1
+247	2	0.0	2	2
+248	572	0.0	2	561 10 1
+249	8	0.0	2	8
+255	56	0.0	2	52 4
+259	1	0.0	2	1
+260	2	0.0	2	2
+266	23	0.0	2	21 2
+267	13562	0.0	2	13166 383 13
+268	65	0.0	2	63 2
+269	1	0.0	2	1
+273	1	0.0	2	1
+274	114	0.0	2	110 4
+275	3	0.0	2	3
+277	25	0.0	2	23 2
+278	12317	0.0	2	11958 348 11
+279	4737	0.0	2	4606 124 7
+280	20	0.0	2	20
+281	386	0.0	2	374 12
+282	1	0.0	2	1
+283	1	0.0	2	1
+284	23	0.0	2	10 13
+
+
+=== Second read: Adapter 2 ===
+
+Sequence: CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT; Type: linked; Length: 20+17; 5' trimmed: 325240 times; 3' trimmed: 325240 times
+
+Minimum overlap: 20+3
+No. of allowed errors: 2
+
+No. of allowed errors:
+1-9 bp: 0; 10-17 bp: 1
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+18	585	0.0	1	0 0 585
+19	986	0.0	1	0 974 12
+20	322860	0.0	2	312497 9694 669
+21	807	0.0	2	0 782 25
+22	2	0.0	2	0 0 2
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+26	23	0.0	1	22 1
+51	29	0.0	1	29
+95	1	0.0	1	1
+96	11	0.0	1	10 1
+100	7	0.0	1	7
+104	360	0.0	1	344 16
+106	1	0.0	1	1
+112	178	0.0	1	172 6
+113	2	0.0	1	2
+114	1	0.0	1	1
+124	1	0.0	1	1
+130	75	0.0	1	74 1
+132	1	0.0	1	1
+133	1	0.0	1	1
+137	131	0.0	1	126 5
+138	2	0.0	1	2
+184	15	0.0	1	13 2
+186	3	0.0	1	2 1
+191	2	0.0	1	2
+199	1	0.0	1	1
+202	3	0.0	1	2 1
+207	2	0.0	1	2
+210	3	0.0	1	3
+211	260	0.0	1	253 7
+212	100246	0.0	1	97608 2638
+213	390	0.0	1	382 8
+214	198	0.0	1	194 4
+215	21	0.0	1	21
+216	453	0.0	1	440 13
+217	175021	0.0	1	170402 4619
+218	8716	0.0	1	8470 246
+219	4165	0.0	1	4047 118
+220	55	0.0	1	55
+221	1664	0.0	1	1619 45
+222	7	0.0	1	6 1
+223	10	0.0	1	10
+224	1	0.0	1	1
+226	1	0.0	1	1
+234	3	0.0	1	3
+235	1281	0.0	1	1254 27
+236	5	0.0	1	5
+237	2	0.0	1	2
+244	1	0.0	1	1
+245	572	0.0	1	562 10
+246	8	0.0	1	8
+252	55	0.0	1	54 1
+253	1	0.0	1	1
+257	2	0.0	1	2
+263	28	0.0	1	25 3
+264	13561	0.0	1	13223 338
+265	31	0.0	1	31
+266	19	0.0	1	18 1
+270	1	0.0	1	1
+271	114	0.0	1	113 1
+272	3	0.0	1	3
+274	31	0.0	1	31
+275	12295	0.0	1	11988 307
+276	4715	0.0	1	4582 133
+277	32	0.0	1	30 2
+278	392	0.0	1	381 11
+279	1	0.0	1	1
+280	3	0.0	1	3
+281	23	0.0	1	10 13

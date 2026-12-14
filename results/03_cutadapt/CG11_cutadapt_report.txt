@@ -1,0 +1,125 @@
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -a ^ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG;required -A ^CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT;required --discard-untrimmed -o results/03_cutadapt/CG11_R1_cutadapt.fastq.gz -p results/03_cutadapt/CG11_R2_cutadapt.fastq.gz raw/CG11-12S_S1_L001_R1_001.fastq.gz raw/CG11-12S_S1_L001_R2_001.fastq.gz
+Processing paired-end reads on 1 core ...
+
+=== Summary ===
+
+Total read pairs processed:            317,136
+  Read 1 with adapter:                 315,844 (99.6%)
+  Read 2 with adapter:                 315,553 (99.5%)
+
+== Read fate breakdown ==
+Pairs discarded as untrimmed:            1,809 (0.6%)
+Pairs written (passing filters):       315,327 (99.4%)
+
+Total basepairs processed:   190,915,872 bp
+  Read 1:    95,457,936 bp
+  Read 2:    95,457,936 bp
+Total written (filtered):     41,050,710 bp (21.5%)
+  Read 1:    20,525,368 bp
+  Read 2:    20,525,342 bp
+
+=== First read: Adapter 1 ===
+
+Sequence: ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG; Type: linked; Length: 17+20; 5' trimmed: 315844 times; 3' trimmed: 315844 times
+
+Minimum overlap: 17+3
+No. of allowed errors: 1
+
+No. of allowed errors:
+1-9 bp: 0; 10-19 bp: 1; 20 bp: 2
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+16	1472	0.0	1	0 1472
+17	313906	0.0	1	307251 6655
+18	466	0.0	1	0 466
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+159	93	0.0	2	88 5
+170	1	0.0	2	1
+177	1	0.0	2	1
+182	7	0.0	2	7
+189	5	0.0	2	5
+211	3	0.0	2	3
+212	4	0.0	2	4
+213	2438	0.0	2	2366 68 4
+214	433	0.0	2	424 9
+215	270006	0.0	2	261162 8517 327
+216	1563	0.0	2	1501 55 7
+217	26	0.0	2	26
+218	5	0.0	2	5
+219	20	0.0	2	20
+220	12337	0.0	2	11967 355 15
+221	76	0.0	2	72 2 2
+222	13	0.0	2	13
+223	11153	0.0	2	10781 364 8
+224	51	0.0	2	43 8
+225	56	0.0	2	56
+227	1	0.0	2	1
+233	5	0.0	2	5
+248	1	0.0	2	1
+258	1	0.0	2	1
+259	879	0.0	2	853 25 1
+260	7	0.0	2	7
+277	27	0.0	2	25 2
+278	13539	0.0	2	13138 391 10
+279	3078	0.0	2	2968 108 2
+280	15	0.0	2	13 2
+
+
+=== Second read: Adapter 2 ===
+
+Sequence: CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT; Type: linked; Length: 20+17; 5' trimmed: 315553 times; 3' trimmed: 315553 times
+
+Minimum overlap: 20+3
+No. of allowed errors: 2
+
+No. of allowed errors:
+1-9 bp: 0; 10-17 bp: 1
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+18	577	0.0	1	0 0 577
+19	847	0.0	1	0 840 7
+20	313281	0.0	2	303410 9349 522
+21	845	0.0	2	0 817 28
+22	3	0.0	2	0 0 3
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+156	93	0.0	1	90 3
+179	7	0.0	1	7
+186	5	0.0	1	5
+208	3	0.0	1	3
+209	5	0.0	1	5
+210	2441	0.0	1	2377 64
+211	783	0.0	1	767 16
+212	269454	0.0	1	262429 7025
+213	1010	0.0	1	982 28
+214	516	0.0	1	494 22
+215	5	0.0	1	5
+216	17	0.0	1	15 2
+217	12335	0.0	1	12024 311
+218	56	0.0	1	52 4
+219	57	0.0	1	55 2
+220	11119	0.0	1	10803 316
+221	34	0.0	1	34
+222	73	0.0	1	69 4
+224	1	0.0	1	1
+230	5	0.0	1	5
+245	1	0.0	1	1
+255	4	0.0	1	4
+256	877	0.0	1	855 22
+257	5	0.0	1	5
+258	2	0.0	1	2
+274	26	0.0	1	26
+275	13523	0.0	1	13157 366
+276	3042	0.0	1	2963 79
+277	44	0.0	1	43 1
+278	10	0.0	1	10

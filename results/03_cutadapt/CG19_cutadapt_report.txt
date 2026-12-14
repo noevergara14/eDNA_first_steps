@@ -1,0 +1,105 @@
+This is cutadapt 5.2 with Python 3.13.18
+Command line parameters: -a ^ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG;required -A ^CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT;required --discard-untrimmed -o results/03_cutadapt/CG19_R1_cutadapt.fastq.gz -p results/03_cutadapt/CG19_R2_cutadapt.fastq.gz raw/CG19-12S_S1_L001_R1_001.fastq.gz raw/CG19-12S_S1_L001_R2_001.fastq.gz
+Processing paired-end reads on 1 core ...
+
+=== Summary ===
+
+Total read pairs processed:            297,036
+  Read 1 with adapter:                 295,827 (99.6%)
+  Read 2 with adapter:                 295,493 (99.5%)
+
+== Read fate breakdown ==
+Pairs discarded as untrimmed:            1,744 (0.6%)
+Pairs written (passing filters):       295,292 (99.4%)
+
+Total basepairs processed:   178,815,672 bp
+  Read 1:    89,407,836 bp
+  Read 2:    89,407,836 bp
+Total written (filtered):     35,758,874 bp (20.0%)
+  Read 1:    17,879,440 bp
+  Read 2:    17,879,434 bp
+
+=== First read: Adapter 1 ===
+
+Sequence: ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG; Type: linked; Length: 17+20; 5' trimmed: 295827 times; 3' trimmed: 295827 times
+
+Minimum overlap: 17+3
+No. of allowed errors: 1
+
+No. of allowed errors:
+1-9 bp: 0; 10-19 bp: 1; 20 bp: 2
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+16	1483	0.0	1	0 1483
+17	293952	0.0	1	288047 5905
+18	392	0.0	1	0 392
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+198	1	0.0	2	1
+202	1	0.0	2	1
+210	1	0.0	2	1
+214	208	0.0	2	200 8
+215	155899	0.0	2	151018 4671 210
+216	1016	0.0	2	994 18 4
+217	4	0.0	2	4
+218	7	0.0	2	7
+219	48	0.0	2	46 2
+220	28113	0.0	2	27220 849 44
+221	80140	0.0	2	77672 2378 90
+222	604	0.0	2	591 12 1
+223	311	0.0	2	301 8 2
+224	1	0.0	2	1
+225	2	0.0	2	2
+229	1	0.0	2	1
+249	1	0.0	2	1
+277	22	0.0	2	19 3
+278	14319	0.0	2	13885 422 12
+279	15062	0.0	2	14661 390 11
+280	66	0.0	2	64 2
+
+
+=== Second read: Adapter 2 ===
+
+Sequence: CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT; Type: linked; Length: 20+17; 5' trimmed: 295493 times; 3' trimmed: 295493 times
+
+Minimum overlap: 20+3
+No. of allowed errors: 2
+
+No. of allowed errors:
+1-9 bp: 0; 10-17 bp: 1
+
+Overview of removed sequences at 5' end
+length	count	expect	max.err	error counts
+18	458	0.0	1	0 0 458
+19	771	0.0	1	0 765 6
+20	293487	0.0	2	284747 8232 508
+21	777	0.0	2	0 759 18
+
+
+
+Overview of removed sequences at 3' end
+length	count	expect	max.err	error counts
+199	1	0.0	1	1
+207	1	0.0	1	1
+211	424	0.0	1	418 6
+212	155751	0.0	1	151711 4040
+213	555	0.0	1	542 13
+214	226	0.0	1	219 7
+215	7	0.0	1	7
+216	77	0.0	1	74 3
+217	28122	0.0	1	27418 704
+218	79906	0.0	1	77885 2021
+219	517	0.0	1	505 12
+220	453	0.0	1	439 14
+222	2	0.0	1	2
+226	1	0.0	1	1
+246	1	0.0	1	1
+274	45	0.0	1	45
+275	14323	0.0	1	13956 367
+276	15010	0.0	1	14629 381
+277	55	0.0	1	55
+278	16	0.0	1	15 1

@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 ###############################################################################
@@ -18,15 +17,11 @@
 #
 # Resultados:
 # - FASTQ recortados: results/03_cutadapt/
-# - Informes de filtrado: pendientes de incorporar.
+# - Informes estadísticos: ressults/03_cutadapt/.
 #
 # IMPORTANTE:
 # Los archivos originales de raw/ no se modifican.
 #
-###############################################################################
-
-# ---------------------------------------------------------------------------
-# MUESTRA CG1
 # ---------------------------------------------------------------------------
 
 # Adaptadores enlazados:
@@ -40,11 +35,49 @@
 # --discard-untrimmed: descarta lecturas que no cumplen los requisitos.
 # -o / -p   : archivos de salida para R1 y R2, respectivamente.
 
-cutadapt \
-  -a '^ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG;required' \
-  -A '^CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT;required' \
-  --discard-untrimmed \
-  -o results/03_cutadapt/CG1_R1_cutadapt.fastq.gz \
-  -p results/03_cutadapt/CG1_R2_cutadapt.fastq.gz \
-  raw/CG1-12S_S1_L001_R1_001.fastq.gz \
-  raw/CG1-12S_S1_L001_R2_001.fastq.gz
+###############################################################################
+
+# Procesamiento de CG1 a CG20
+###############################################################################
+
+set -euo pipefail
+
+mkdir -p results/03_cutadapt
+
+for n in {1..20}; do
+
+    muestra="CG${n}"
+
+    echo "======================================"
+    echo "Procesando ${muestra}"
+    echo "======================================"
+
+    R1="raw/${muestra}-12S_S1_L001_R1_001.fastq.gz"
+    R2="raw/${muestra}-12S_S1_L001_R2_001.fastq.gz"
+
+    OUT_R1="results/03_cutadapt/${muestra}_R1_cutadapt.fastq.gz"
+    OUT_R2="results/03_cutadapt/${muestra}_R2_cutadapt.fastq.gz"
+    REPORT="results/03_cutadapt/${muestra}_cutadapt_report.txt"
+
+    if [[ ! -f "$R1" || ! -f "$R2" ]]; then
+        echo "ERROR: No se encuentran los archivos de ${muestra}"
+        exit 1
+    fi
+
+    cutadapt \
+      -a '^ACACCGCCCGTCACTCT...CATGGTAAGTGTACCGGAAG;required' \
+      -A '^CTTCCGGTACACTTACCATG...AGAGTGACGGGCGGTGT;required' \
+      --discard-untrimmed \
+      -o "$OUT_R1" \
+      -p "$OUT_R2" \
+      "$R1" \
+      "$R2" \
+      > "$REPORT" 2>&1
+
+    echo "${muestra} completada."
+
+done
+
+echo "======================================"
+echo "Todas las muestras han terminado."
+echo "======================================"
