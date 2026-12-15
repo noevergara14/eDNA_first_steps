@@ -3,3 +3,12 @@ raw/
 
 # Processed FASTQ files
 results/**/*.fastq.gz
+
+# Processed FASTQ files (compressed and uncompressed)
+results/**/*.fastq
+
+# VSEARCH intermediate reports and logs
+results/04_vsearch/*_expected_errors.tsv
+results/04_vsearch/*_merge.log
+results/04_vsearch/*_filter_report.txt
+results/04_vsearch/*_validation.log
