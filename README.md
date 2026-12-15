@@ -1,5 +1,3 @@
-
-
 # TFM: Análisis bioinformático de ADN ambiental (eDNA) – Marcador 12S
 
 Este repositorio contiene los scripts y la documentación del flujo de trabajo (*pipeline*) bioinformático para el análisis de metabarcoding de ADN ambiental (eDNA), enfocado a la identificación de comunidades de peces mediante el marcador mitocondrial **12S rRNA**.
@@ -30,14 +28,21 @@ Este repositorio contiene los scripts y la documentación del flujo de trabajo (
    - Generación de informes individuales de Cutadapt y estadísticas de longitud y calidad con SeqKit.
    - Resultados en `results/03_cutadapt/`.
 
-4. **Filtrado, fusión de pares y procesamiento de secuencias** ⏳
+4. **Fusión de lecturas y filtrado de secuencias con VSEARCH** ✅
 
-   - Evaluación y filtrado de lecturas según criterios de calidad y longitud.
-   - Fusión de las lecturas paired-end (R1/R2) con `vsearch`.
-   - Desreplicación y agrupación de secuencias en MOTUs/OTUs con `vsearch` y `swarm`.
+   - Fusión de las lecturas paired-end (R1 y R2) mediante `vsearch`, conservando también las lecturas que no pudieron fusionarse.
+   - Evaluación exploratoria de la distribución de longitudes y de distintos criterios de filtrado.
+   - Filtrado de las secuencias fusionadas según su longitud (50–100 bp) y errores esperados (EE ≤ 0.1).
+   - Generación de estadísticas e informes por muestra y resúmenes globales del proceso.
+   - Resultados y estadísticas en `results/04_vsearch/`.
 
-5. **Asignación taxonómica y análisis ecológico en R** ⏳
+5. **Desreplicación, agrupación de secuencias y asignación taxonómica** ⏳
 
+   - Desreplicación de las secuencias y agrupación en unidades taxonómicas moleculares (MOTUs) mediante herramientas como `vsearch` y `swarm`.
    - Asignación taxonómica frente a bases de datos de referencia del marcador 12S.
-   - Filtrado de posibles contaminaciones mediante los controles negativos (blancos).
-   - Análisis de biodiversidad y comparación de las comunidades de peces entre muestras y zonas de estudio.
+   - Evaluación y filtrado de posibles contaminaciones mediante los controles negativos (blancos).
+
+6. **Análisis ecológico en R** ⏳
+
+   - Análisis de biodiversidad y composición de las comunidades de peces.
+   - Comparación de las comunidades entre muestras y zonas de estudio.
