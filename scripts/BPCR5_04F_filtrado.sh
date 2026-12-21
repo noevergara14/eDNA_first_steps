@@ -2,7 +2,7 @@
 #!/bin/bash
 
 ###############################################################################
-# ETAPA 4B - FILTRADO DE SECUENCIAS FUSIONADAS
+# ETAPA 4F - FILTRADO DE SECUENCIAS FUSIONADAS
 #
 # Proyecto: TFM eDNA - Metabarcoding 12S
 # Muestra: BPCR5 (control negativo de PCR)

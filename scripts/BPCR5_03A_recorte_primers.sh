@@ -1,8 +1,7 @@
-
 #!/bin/bash
 
 ###############################################################################
-# ETAPA 3B - RECORTE DE PRIMERS CON CUTADAPT
+# ETAPA 3A - RECORTE DE PRIMERS CON CUTADAPT
 #
 # Proyecto: TFM eDNA - Metabarcoding de peces (marcador 12S)
 # Muestra: BPCR5 (control de PCR)
