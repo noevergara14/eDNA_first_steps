@@ -1,0 +1,6 @@
+vsearch v2.32.0_linux_x86_64, 7.6GB RAM, 8 cores
+https://github.com/torognes/vsearch
+
+Reading input file 0%
+Reading input file 100%
+1 sequences kept (of which 0 truncated), 12 sequences discarded.

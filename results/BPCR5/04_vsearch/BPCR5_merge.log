@@ -1,0 +1,26 @@
+vsearch v2.32.0_linux_x86_64, 7.6GB RAM, 8 cores
+vsearch --fastq_mergepairs results/BPCR5/03_cutadapt/BPCR5_R1_cutadapt.fastq.gz --reverse results/BPCR5/03_cutadapt/BPCR5_R2_cutadapt.fastq.gz --fastqout results/BPCR5/04_vsearch/BPCR5_merged.fastq --fastqout_notmerged_fwd results/BPCR5/04_vsearch/BPCR5_notmerged_R1.fastq --fastqout_notmerged_rev results/BPCR5/04_vsearch/BPCR5_notmerged_R2.fastq --sample BPCR5 --fastq_eeout --log results/BPCR5/04_vsearch/BPCR5_merge.log --eetabbedout results/BPCR5/04_vsearch/BPCR5_expected_errors.tsv
+Started  2026-12-21T20:29:46
+      7679  Pairs
+        13  Merged (0.2%)
+      7666  Not merged (99.8%)
+
+Pairs that failed merging due to various reasons:
+      7666  too few kmers found on same diagonal
+
+Statistics of all reads:
+      5.91  Mean read length
+
+Statistics of merged reads:
+     25.00  Mean fragment length
+     15.85  Standard deviation of fragment length
+      0.02  Mean expected error in forward sequences
+      0.00  Mean expected error in reverse sequences
+      0.00  Mean expected error in merged sequences
+      0.00  Mean observed errors in merged region of forward sequences
+      0.00  Mean observed errors in merged region of reverse sequences
+      0.00  Mean observed errors in merged region
+
+Finished 2026-12-21T20:29:46
+Elapsed time 00:00
+Max memory 11.5MB

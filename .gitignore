@@ -16,3 +16,6 @@ results/04_vsearch/*_validation.log
 # Exploratory scripts (sample-specific tests)
 scripts/04_analisis_CG1.sh
 scripts/04_filtrado_CG1.sh
+
+# BPCR5 negative control - VSEARCH reports
+results/BPCR5/04_vsearch/*_expected_errors.tsv
