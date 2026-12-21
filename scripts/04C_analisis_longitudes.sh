@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ###############################################################################
-# ETAPA 4B - ANALISIS DE LONGITUDES DE LAS SECUENCIAS FUSIONADAS
+# ETAPA 4C - ANALISIS DE LONGITUDES DE LAS SECUENCIAS FUSIONADAS
 #
 # Proyecto: TFM eDNA - Metabarcoding 12S
 # Muestras: CG1-CG20

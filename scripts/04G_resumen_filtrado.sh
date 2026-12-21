@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ###############################################################################
-# ETAPA 4D - RESUMEN ESTADISTICO DEL FILTRADO
+# ETAPA 4G - RESUMEN ESTADISTICO DEL FILTRADO
 #
 # Proyecto: TFM eDNA - Metabarcoding 12S
 # Muestras: CG1-CG20

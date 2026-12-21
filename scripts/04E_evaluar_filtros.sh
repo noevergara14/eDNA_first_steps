@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ###############################################################################
-# ETAPA 4B - EVALUACION DE CRITERIOS DE FILTRADO
+# ETAPA 4E - EVALUACION DE CRITERIOS DE FILTRADO
 #
 # Proyecto: TFM eDNA - Metabarcoding 12S
 # Muestras: CG1-CG20
