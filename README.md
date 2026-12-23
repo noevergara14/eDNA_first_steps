@@ -78,11 +78,11 @@ Se analizaron las distribuciones de longitud de las secuencias fusionadas y se e
 
 Se aplicaron los siguientes criterios mediante VSEARCH:
 
-| Parámetro                 | Criterio |
-| ------------------------- | -------- |
-| Longitud mínima           | 50 bp    |
-| Longitud máxima           | 100 bp   |
-| Errores esperados máximos | 0,1      |
+| Parámetro | Criterio |
+|---|---:|
+| Longitud mínima | 50 bp |
+| Longitud máxima | 100 bp |
+| Errores esperados máximos | 0,1 |
 
 El filtrado se realizó con `--fastq_filter`, `--fastq_minlen 50`, `--fastq_maxlen 100` y `--fastq_maxee 0.1`.
 
@@ -100,11 +100,11 @@ Resultados y estadísticas en `results/04_vsearch/`.
 
 ## 6. Procesamiento del control negativo BPCR5
 
-**Estado: procesamiento inicial completado**
+**Estado: procesamiento inicial completado; evaluación complementaria pendiente.**
 
 BPCR5 corresponde a un control negativo de PCR, que en principio no debería contener ADN molde.
 
-Se procesó de forma independiente respecto a las muestras ambientales, pero utilizando los mismos parámetros de Cutadapt y VSEARCH. Esta estrategia permite comparar los resultados sin introducir diferencias en los criterios bioinformáticos aplicados.
+Se procesó de forma independiente respecto a las muestras ambientales, utilizando los mismos parámetros de Cutadapt y VSEARCH. Esta estrategia permite comparar los resultados sin introducir diferencias en los criterios bioinformáticos aplicados.
 
 Scripts asociados:
 
@@ -116,63 +116,184 @@ Los resultados se almacenan separadamente en `results/BPCR5/`.
 
 Durante el procesamiento se observó que:
 
-- La mayoría de las lecturas presentaban longitudes muy cortas después del recorte de primers.
+- Se obtuvieron 7.679 pares de lecturas tras el recorte de primers.
 - Solo 13 secuencias pudieron fusionarse.
-- Una única secuencia de 69 bp superó los criterios de filtrado.
-- Esta secuencia presentó una coincidencia del 100 % con una región del ADN mitocondrial humano (*Homo sapiens*) mediante BLAST.
+- Una única secuencia de 69 bp superó los criterios de filtrado (50–100 bp y EE ≤ 0,1).
+- Esta secuencia presentó una coincidencia del 100 % con una región del ADN mitocondrial humano (*Homo sapiens*) mediante BLAST (69/69 bp).
 
 Estos resultados son compatibles con la presencia de ADN humano en el control negativo, aunque no permiten determinar el origen ni el momento en que pudo producirse una posible contaminación.
+
+La dereplicación, detección de quimeras y agrupamiento del control negativo no se han realizado como parte de las etapas posteriores aplicadas a las muestras ambientales. Se realizará una evaluación complementaria del resultado de BPCR5 y se tendrá en cuenta durante la interpretación de las asignaciones taxonómicas.
 
 La interpretación detallada y la comparación cuantitativa entre BPCR5 y CG1–CG20 se encuentran en:
 
 `results/comparacion_procesamiento_BPCR5.md`
 
-## 7. Resultados del procesamiento inicial
+## 7. Dereplicación de secuencias ✅
 
-Los recuentos globales obtenidos para las 20 muestras ambientales fueron:
+La dereplicación permite identificar secuencias idénticas y agruparlas, conservando la abundancia de lecturas que representa cada secuencia.
 
-| Etapa               | Pares/secuencias conservados | Retención |
-| ------------------- | ---------------------------: | --------: |
-| Cutadapt            |                    6.002.610 |   99,38 % |
-| VSEARCH – merging   |                    5.606.265 |   93,40 % |
-| VSEARCH – filtering |                    5.124.195 |   91,40 % |
+### 7.1. Dereplicación por muestra
 
-La retención global desde los pares iniciales hasta las secuencias filtradas fue del **84,84 %**.
+Se realizó una dereplicación independiente para cada una de las 20 muestras ambientales mediante VSEARCH.
 
-Los porcentajes de cada etapa se calcularon respecto al número de entradas correspondiente a esa etapa. La retención global se calculó respecto al total de pares originales.
+Se obtuvieron:
 
-Los resultados completos y las estadísticas por muestra se conservan en los directorios de resultados correspondientes.
+- 5.124.195 lecturas representadas.
+- 38.704 secuencias únicas sumando las 20 muestras.
+- 19.303 secuencias con abundancia 1 en su respectiva muestra (*singletons*).
 
-## 8. Próximas etapas del análisis
+Los *singletons* se conservaron en esta etapa para evaluar posteriormente su efecto sobre los resultados del agrupamiento.
+
+### 7.2. Dereplicación global
+
+Posteriormente, se realizó una dereplicación global de las secuencias de las 20 muestras, identificando secuencias idénticas entre muestras y conservando su abundancia total.
+
+Resultados:
+
+- 16.514 secuencias únicas globales.
+- 5.124.195 lecturas representadas.
+- Tamaño medio de los grupos de dereplicación: aproximadamente 310 lecturas.
+
+Los archivos de salida incluyen las secuencias dereplicadas y los archivos de asignación UC, que permiten recuperar la correspondencia entre las secuencias originales y las secuencias globales.
+
+Scripts asociados:
+
+- `scripts/05A_dereplicacion_por_muestra.sh`: dereplicación por muestra.
+- `scripts/05B_dereplicacion_global.sh`: dereplicación global.
+
+Resultados en `results/05_dereplication/`.
+
+## 8. Control de calidad y agrupamiento de secuencias ✅
+
+### 8.1. Detección de quimeras
+
+Se realizó una detección de quimeras *de novo* mediante UCHIME integrado en VSEARCH, utilizando como entrada las 16.514 secuencias únicas de la dereplicación global.
+
+Resultados:
+
+| Clasificación | Secuencias | Lecturas representadas |
+|---|---:|---:|
+| No quiméricas | 16.313 | 5.123.772 |
+| Quiméricas | 189 | 409 |
+| Borderline | 12 | 14 |
+| **Total** | **16.514** | **5.124.195** |
+
+Las 189 secuencias clasificadas como quiméricas se excluyeron del conjunto principal de análisis. Las 12 secuencias *borderline* se conservaron separadamente para evitar incorporarlas automáticamente al conjunto principal sin una evaluación adicional.
+
+El conjunto principal utilizado para el agrupamiento estuvo formado por 16.313 secuencias no quiméricas, incluyendo los *singletons*.
+
+VSEARCH indicó que algunas secuencias no generaron k-mers válidos para la selección de candidatos. Esta advertencia no implica que dichas secuencias sean quiméricas.
+
+Resultados en `results/06_qc/chimeras/`.
+
+### 8.2. Agrupamiento mediante SWARM y VSEARCH
+
+Las secuencias no quiméricas se agruparon mediante dos aproximaciones:
+
+- **SWARM (d = 1):** agrupamiento basado en diferencias locales entre secuencias, utilizando una distancia máxima de una diferencia nucleotídica por paso.
+- **VSEARCH (97 % de identidad):** agrupamiento mediante un umbral de identidad del 97 %, utilizando `--iddef 2`.
+
+Resultados del conjunto principal:
+
+| Método | Secuencias de entrada | MOTUs obtenidos |
+|---|---:|---:|
+| SWARM (d = 1) | 16.313 | 485 |
+| VSEARCH (97 %) | 16.313 | 4.279 |
+
+Ambos métodos asignaron todas las secuencias de entrada y conservaron las 5.123.772 lecturas representadas.
+
+El número de grupos obtenido difiere considerablemente entre ambos métodos debido a sus diferentes algoritmos y criterios de agrupamiento. Por tanto, los resultados no representan definiciones equivalentes de MOTU y se conservarán ambas aproximaciones para su comparación posterior.
+
+### 8.3. Análisis de sensibilidad a la abundancia
+
+Se evaluó el efecto de eliminar secuencias de baja abundancia antes del agrupamiento, utilizando dos umbrales adicionales:
+
+- Abundancia global ≥ 2.
+- Abundancia global ≥ 5.
+
+Estos umbrales se aplicaron sobre las secuencias únicas globales no quiméricas, antes del agrupamiento.
+
+| Conjunto | Secuencias | Lecturas representadas |
+|---|---:|---:|
+| Sin umbral adicional | 16.313 | 5.123.772 |
+| Abundancia ≥ 2 | 8.550 | 5.116.009 |
+| Abundancia ≥ 5 | 4.117 | 5.104.628 |
+
+El filtrado por abundancia reduce considerablemente el número de secuencias únicas, pero elimina una proporción muy pequeña de las lecturas representadas.
+
+Los resultados del agrupamiento bajo los diferentes escenarios fueron:
+
+| Escenario | SWARM (d = 1) | VSEARCH (97 %) |
+|---|---:|---:|
+| Sin umbral adicional | 485 | 4.279 |
+| Abundancia ≥ 2 | 243 | 1.705 |
+| Abundancia ≥ 5 | 133 | 350 |
+
+El conjunto sin umbral adicional se mantiene como referencia para el análisis principal. Los escenarios ≥ 2 y ≥ 5 se utilizarán como análisis de sensibilidad para evaluar cómo afecta la eliminación de secuencias de baja abundancia a la delimitación de MOTUs.
+
+Scripts asociados:
+
+- `scripts/06A_agrupamiento_SWARM_VSEARCH.sh`: agrupamiento del conjunto principal.
+- `scripts/06B_filtrado_abundancia.sh`: filtrado por umbrales de abundancia.
+- `scripts/06C_agrupamiento_umbral_abundancia.sh`: agrupamiento de los escenarios de sensibilidad.
+
+Resultados en `results/06_qc/` y `results/07_clustering/`.
+
+### 8.4. Construcción de matrices de abundancia por muestra
+
+Se construyeron matrices de abundancia para los agrupamientos del conjunto principal, utilizando la información de asignación de los archivos UC y la abundancia de las secuencias originales de cada muestra.
+
+Cada matriz contiene:
+
+- Filas: MOTUs.
+- Columnas: muestras ambientales (CG1–CG20).
+- Valores: número de lecturas representadas por las secuencias asignadas a cada MOTU en cada muestra.
+
+Se obtuvieron dos matrices independientes:
+
+| Método | MOTUs | Muestras |
+|---|---:|---:|
+| SWARM (d = 1) | 485 | 20 |
+| VSEARCH (97 %) | 4.279 | 20 |
+
+Ambas matrices conservan un total de 5.123.772 lecturas y fueron validadas, comprobando que todas las filas contienen 21 columnas (identificador del MOTU y 20 muestras) y que los valores de abundancia son numéricos.
+
+La distribución de lecturas entre muestras es desigual, por lo que las diferencias de profundidad de secuenciación deberán tenerse en cuenta en los análisis ecológicos posteriores.
+
+Script asociado:
+
+- `scripts/06D_tabla_abundancia_MOTUs.sh`: construcción y validación de las matrices de abundancia.
+
+Matrices y resúmenes en `results/08_motu_tables/`.
+
+## 9. Próximas etapas del análisis
 
 **Estado: pendiente**
 
-### 8.1. Desreplicación y agrupación de secuencias
+### 9.1. Evaluación complementaria del control negativo
 
-- Desreplicación de las secuencias filtradas.
-- Agrupación de secuencias mediante herramientas como VSEARCH y SWARM.
-- Obtención de unidades moleculares para los análisis posteriores.
-- Evaluación de posibles quimeras y secuencias artefactuales, según el diseño definitivo del pipeline.
+- Revisar la secuencia superviviente de BPCR5 y documentar su identificación.
+- Evaluar su correspondencia con las referencias disponibles en MiDORI2.
+- Comparar los resultados del control negativo con las detecciones en las muestras ambientales.
+- Considerar abundancia, frecuencia de detección y contexto taxonómico antes de decidir cómo tratar posibles contaminaciones.
 
-### 8.2. Asignación taxonómica
+### 9.2. Asignación taxonómica
 
-- Comparación de las secuencias obtenidas con bases de datos de referencia del marcador 12S.
-- Identificación taxonómica de las secuencias.
-- Evaluación de la fiabilidad de las asignaciones.
+- Evaluar las bases de datos de referencia del marcador 12S, incluyendo MiDORI2.
+- Realizar búsquedas mediante BLAST.
+- Identificar taxonómicamente los MOTUs y evaluar la fiabilidad de las asignaciones.
+- Comparar los resultados obtenidos mediante las diferentes herramientas y bases de datos.
+- Evaluar las secuencias sin asignación taxonómica y las posibles asignaciones ambiguas.
 
-### 8.3. Evaluación de controles y posibles contaminaciones
-
-- Comparación de los taxones detectados en BPCR5 con los identificados en las muestras ambientales.
-- Evaluación de la abundancia y frecuencia de detección de posibles contaminantes.
-- Consideración de los controles durante la interpretación de los resultados.
-
-### 8.4. Análisis ecológico en R
+### 9.3. Análisis ecológico en R
 
 - Análisis de riqueza y diversidad de las comunidades de peces.
 - Comparación de la composición taxonómica entre muestras y zonas de estudio.
 - Evaluación de posibles diferencias relacionadas con la protección marina y los cambios tróficos.
+- Consideración de las diferencias de profundidad de secuenciación y de los resultados de los análisis de sensibilidad.
 
-## 9. Reproducibilidad y organización del trabajo
+## 10. Reproducibilidad y organización del trabajo
 
 Los scripts están organizados por etapas del pipeline y contienen comentarios sobre los comandos, parámetros y archivos de entrada y salida.
 
@@ -181,4 +302,3 @@ Los scripts específicos del control negativo llevan el prefijo `BPCR5_` para di
 Los archivos originales y los FASTQ intermedios no se incluyen en el repositorio. Para reproducir el procesamiento es necesario disponer de los datos originales en `raw/` y del entorno de trabajo con las herramientas correspondientes.
 
 Los cambios en los scripts y la documentación se gestionan mediante Git y se sincronizan con el repositorio remoto de GitHub.
-

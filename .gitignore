@@ -19,3 +19,17 @@ scripts/04_filtrado_CG1.sh
 
 # BPCR5 negative control - VSEARCH reports
 results/BPCR5/04_vsearch/*_expected_errors.tsv
+
+# R history
+.Rhistory
+results/.Rhistory
+
+# Large intermediate files from dereplication, chimera detection and clustering
+results/05_dereplication/**/*.fasta
+results/05_dereplication/**/*.uc
+results/06_qc/chimeras/*.fasta
+results/06_qc/chimeras/CG_uchime_alignments.fasta
+results/07_clustering/**/*.fasta
+results/07_clustering/**/*.uc
+results/07_clustering/**/*.txt
+results/07_clustering/**/*.log

@@ -1,0 +1,3 @@
+Metodo	Parametros	Secuencias_entrada	Lecturas_entrada	Grupos	Registros_S	Registros_H	Lecturas_representadas
+SWARM	d=1	16313	5123772	485	485	15828	5123772
+VSEARCH	id=0.97_iddef=2	16313	5123772	4279	4279	12034	5123772

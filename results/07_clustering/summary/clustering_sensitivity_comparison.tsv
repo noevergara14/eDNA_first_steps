@@ -1,0 +1,7 @@
+Metodo	Parametros	Secuencias_entrada	Lecturas_entrada	Grupos	Registros_S	Registros_H	Lecturas_representadas
+SWARM	d=1	16313	5123772	485	485	15828	5123772
+VSEARCH	id=0.97_iddef=2	16313	5123772	4279	4279	12034	5123772
+SWARM	abundancia_ge2_d=1	8550	5116009	243	243	8307	5116009
+VSEARCH	abundancia_ge2_id=0.97_iddef=2	8550	5116009	1705	1705	6845	5116009
+SWARM	abundancia_ge5_d=1	4117	5104628	133	133	3984	5104628
+VSEARCH	abundancia_ge5_id=0.97_iddef=2	4117	5104628	350	350	3767	5104628
