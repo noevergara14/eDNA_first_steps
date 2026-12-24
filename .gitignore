@@ -33,3 +33,5 @@ results/07_clustering/**/*.fasta
 results/07_clustering/**/*.uc
 results/07_clustering/**/*.txt
 results/07_clustering/**/*.log
+__pycache__/
+*.py[cod]
