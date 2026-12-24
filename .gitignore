@@ -35,3 +35,35 @@ results/07_clustering/**/*.txt
 results/07_clustering/**/*.log
 __pycache__/
 *.py[cod]
+
+# Python: archivos temporales
+__pycache__/
+*.py[cod]
+
+# Datos originales e intermedios de secuenciacion
+raw/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Bases de datos y archivos de referencia NCBI
+results/09_taxonomy/NCBI/database/
+results/09_taxonomy/NCBI/reference/
+results/09_taxonomy/NCBI/genbank_batches/
+results/09_taxonomy/NCBI/genbank_batches_2000/
+results/09_taxonomy/NCBI/genbank_test/
+results/09_taxonomy/NCBI/ids/
+results/09_taxonomy/NCBI/NCBI_eukaryotes_12S_ids.txt
+results/09_taxonomy/NCBI/NCBI_eukaryotes_12S_count.xml
+results/09_taxonomy/NCBI/NCBI_eukaryotes_12S_combined_count.xml
+
+# Consultas y archivos temporales de taxonomia
+results/09_taxonomy/queries/
+results/09_taxonomy/logs/
+results/09_taxonomy/NCBI_test/
+results/09_taxonomy/NCBI_test1_online.*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

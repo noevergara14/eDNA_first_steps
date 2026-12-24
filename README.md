@@ -14,7 +14,7 @@ eDNA_first_steps/
 └── README.md      # Documentación general del proyecto
 ```
 
-- `scripts/`: scripts Bash documentados para reproducir las distintas etapas del procesamiento.
+- `scripts/`: scripts Bash y Python organizados por etapas, utilizados para automatizar el procesamiento bioinformático, la evaluación de calidad y la asignación taxonómica.
 - `raw/`: archivos FASTQ originales comprimidos (`.fastq.gz`). Se mantienen localmente y están excluidos del control de versiones mediante `.gitignore`.
 - `results/`: informes, estadísticas y tablas generadas durante el procesamiento. Los archivos FASTQ intermedios se excluyen del control de versiones para evitar almacenar grandes volúmenes de datos.
 - `README.md`: descripción del proyecto, metodología y estado del pipeline.
@@ -267,38 +267,74 @@ Script asociado:
 
 Matrices y resúmenes en `results/08_motu_tables/`.
 
-## 9. Próximas etapas del análisis
+## 9. Asignación taxonómica y comparación de bases de datos
 
-**Estado: pendiente**
+**Estado: procesamiento bioinformático completado; interpretación ecológica pendiente.**
 
-### 9.1. Evaluación complementaria del control negativo
+Se realizó la identificación taxonómica de los MOTUs obtenidos mediante SWARM y VSEARCH, utilizando dos aproximaciones basadas en BLAST:
 
-- Revisar la secuencia superviviente de BPCR5 y documentar su identificación.
-- Evaluar su correspondencia con las referencias disponibles en MiDORI2.
-- Comparar los resultados del control negativo con las detecciones en las muestras ambientales.
-- Considerar abundancia, frecuencia de detección y contexto taxonómico antes de decidir cómo tratar posibles contaminaciones.
+### 9.1. Identificación mediante MiDORI2
 
-### 9.2. Asignación taxonómica
+Se utilizó la base de datos de referencia mitocondrial MiDORI2, orientada a la identificación de organismos mediante secuencias de ADN mitocondrial.
 
-- Evaluar las bases de datos de referencia del marcador 12S, incluyendo MiDORI2.
-- Realizar búsquedas mediante BLAST.
-- Identificar taxonómicamente los MOTUs y evaluar la fiabilidad de las asignaciones.
-- Comparar los resultados obtenidos mediante las diferentes herramientas y bases de datos.
-- Evaluar las secuencias sin asignación taxonómica y las posibles asignaciones ambiguas.
+Se realizaron búsquedas independientes para los conjuntos de MOTUs obtenidos mediante SWARM y VSEARCH.
 
-### 9.3. Análisis ecológico en R
+Posteriormente, se evaluaron las asignaciones taxonómicas considerando:
 
-- Análisis de riqueza y diversidad de las comunidades de peces.
-- Comparación de la composición taxonómica entre muestras y zonas de estudio.
-- Evaluación de posibles diferencias relacionadas con la protección marina y los cambios tróficos.
-- Consideración de las diferencias de profundidad de secuenciación y de los resultados de los análisis de sensibilidad.
+- Identidad y cobertura del alineamiento.
+- Número de organismos y rutas taxonómicas diferentes entre los mejores hits.
+- Consenso taxonómico.
+- Nivel taxonómico alcanzado.
+- Confianza de la asignación.
+
+### 9.2. Identificación mediante NCBI
+
+Se construyó una base de referencia a partir de secuencias de la región 12S disponibles en NCBI, recuperando los registros correspondientes y extrayendo las secuencias de interés.
+
+Se realizaron búsquedas BLAST para los MOTUs de SWARM y VSEARCH y se evaluaron las asignaciones taxonómicas mediante criterios de identidad, cobertura, consenso y confianza.
+
+### 9.3. Comparación entre MiDORI2 y NCBI
+
+Se compararon las asignaciones obtenidas con ambas bases de datos para evaluar su concordancia y detectar posibles discrepancias taxonómicas.
+
+La comparación se realizó independientemente para SWARM y VSEARCH, considerando:
+
+- Coincidencias a nivel de especie, género y familia.
+- Coincidencias en rangos taxonómicos superiores.
+- Discordancias entre las asignaciones.
+- Casos sin resolución taxonómica comparable.
+
+La coincidencia entre bases de datos no constituye por sí misma una validación de la identificación, sino una medida de concordancia entre dos fuentes de referencia.
+
+### 9.4. Resultados y scripts asociados
+
+Scripts:
+
+- `scripts/07A_blast_MiDORI.sh`: búsquedas BLAST contra MiDORI2 para SWARM y VSEARCH.
+- `scripts/07B_clasificar_confianza_MiDORI.py`: evaluación de confianza de las asignaciones MiDORI2.
+- `scripts/07C_nivel_taxonomico_resumen_MiDORI.py`: asignación de niveles taxonómicos y elaboración de resúmenes.
+- `scripts/07D_extraer_12S_NCBI.py`: extracción de secuencias 12S de los registros GenBank.
+- `scripts/07E_descargar_NCBI.py`: descarga de registros de NCBI.
+- `scripts/07F_asignar_taxonomia_NCBI.py`: asignación taxonómica de los resultados BLAST contra NCBI.
+- `scripts/07G_clasificar_resumir_NCBI.py`: evaluación de confianza y elaboración de resúmenes NCBI.
+- `scripts/07H_comparar_NCBI_MiDORI.py`: comparación de las asignaciones obtenidas con ambas bases de datos.
+
+Los principales resultados se encuentran en `results/09_taxonomy/`, incluyendo las tablas de clasificación de ambas bases de datos, las comparaciones detalladas y sus resúmenes.
+
+La interpretación de las asignaciones, la revisión de posibles contaminaciones y la selección de los resultados taxonómicos que se utilizarán en los análisis ecológicos quedan pendientes de evaluación.
 
 ## 10. Reproducibilidad y organización del trabajo
 
 Los scripts están organizados por etapas del pipeline y contienen comentarios sobre los comandos, parámetros y archivos de entrada y salida.
 
+Se utilizan scripts Bash (`.sh`) y Python (`.py`) para automatizar el procesamiento, la evaluación de resultados y la asignación taxonómica.
+
 Los scripts específicos del control negativo llevan el prefijo `BPCR5_` para diferenciarlos de los utilizados en las muestras ambientales.
 
-Los archivos originales y los FASTQ intermedios no se incluyen en el repositorio. Para reproducir el procesamiento es necesario disponer de los datos originales en `raw/` y del entorno de trabajo con las herramientas correspondientes.
+El repositorio incluye los scripts, la documentación y una selección de resultados representativos de las distintas etapas del procesamiento.
+
+Los datos originales de secuenciación, los FASTQ intermedios, las bases de datos de referencia, los índices BLAST y los archivos temporales se mantienen localmente y están excluidos del control de versiones para evitar almacenar grandes volúmenes de datos.
+
+Para reproducir el análisis es necesario disponer de los datos originales en `raw/`, instalar las herramientas y dependencias correspondientes y obtener las bases de datos de referencia utilizadas.
 
 Los cambios en los scripts y la documentación se gestionan mediante Git y se sincronizan con el repositorio remoto de GitHub.
